@@ -1,6 +1,6 @@
 /*
   Timer.cpp - Simple timer to check elapsed time
-  
+
  MIT License
 
 Copyright (c) 2021 Peter Kaleja

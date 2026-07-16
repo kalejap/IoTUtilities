@@ -1,6 +1,6 @@
 /*
   StringUtil.cpp - String utilities for IoT projects.
-  
+
  MIT License
 
 Copyright (c) 2021 Peter Kaleja
@@ -42,7 +42,7 @@ namespace StringUtil
     };
 
     void format(String& str, int number, int digits = 2);
-    
+
     void formatTime(String& str, const time_t& t);
 
     void formatDate(String& str, const time_t& t);
@@ -54,14 +54,14 @@ namespace StringUtil
 
     void printTime(Print& pr, const time_t& t);
     void printDate(Print& pr, const time_t& t);
-    
+
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, const String& value, bool isFirst = false);
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, double value, int digits = 2, bool isFirst = false);
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, int value, bool isFirst = false);
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, unsigned int value, bool isFirst = false);
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, long value, bool isFirst = false);
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, unsigned long value, bool isFirst = false);
-    
+
 }
 
 #endif // StringUtil_h

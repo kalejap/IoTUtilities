@@ -1,6 +1,6 @@
 /*
   StringUtil.h - String utilities for IoT projects.
-  
+
  MIT License
 
 Copyright (c) 2021 Peter Kaleja
@@ -45,7 +45,7 @@ namespace StringUtil
                 str += '0';
             v *= 10;
         }
-            
+
         str.concat(number);
         yield();
     }
@@ -63,7 +63,7 @@ namespace StringUtil
     {
         formatDate(str, day(t), month(t), year(t));
     }
-    
+
     void formatDate(String& str, int day, int month, int year)
     {
         format(str, day);
@@ -97,26 +97,26 @@ namespace StringUtil
             }
         }
     }
-    
+
     void printTime(Print& pr, const time_t& t)
     {
         String str;
         formatTime(str, t);
         pr.print(str);
     }
-    
+
     void printDate(Print& pr, const time_t& t)
     {
         String str;
         formatDate(str, t);
         pr.print(str);
     }
-    
+
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, const String& value, bool isFirst)
     {
         if (!isFirst)
             str += ',';
-    
+
         str += '\"';
         str.concat(propName);
         str += F("\":\"");
@@ -124,60 +124,60 @@ namespace StringUtil
         str += '\"';
         yield();
     }
-    
+
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, double value, int digits, bool isFirst)
     {
         if (!isFirst)
             str += ',';
-    
+
         str += '\"';
         str.concat(propName);
         str += FPSTR(pgm_jsonPropEnd);
         str += String(value, digits);
         yield();
     }
-    
+
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, int value, bool isFirst)
     {
         if (!isFirst)
             str += ',';
-    
+
         str += '\"';
         str.concat(propName);
         str += FPSTR(pgm_jsonPropEnd);
         str.concat(value);
         yield();
     }
-    
+
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, unsigned int value, bool isFirst)
     {
         if (!isFirst)
             str += ',';
-    
+
         str += '\"';
         str.concat(propName);
         str += FPSTR(pgm_jsonPropEnd);
         str.concat(value);
         yield();
     }
-    
+
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, long value, bool isFirst)
     {
         if (!isFirst)
             str += ',';
-    
+
         str += '\"';
         str.concat(propName);
         str += FPSTR(pgm_jsonPropEnd);
         str.concat(value);
         yield();
     }
-    
+
     void addJSONObjProp(String& str, const __FlashStringHelper *propName, unsigned long value, bool isFirst)
     {
         if (!isFirst)
             str += ',';
-    
+
         str += '\"';
         str.concat(propName);
         str += FPSTR(pgm_jsonPropEnd);

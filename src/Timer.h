@@ -1,6 +1,6 @@
 /*
   Timer.h - Simple timer to check elapsed time
-  
+
  MIT License
 
 Copyright (c) 2021 Peter Kaleja
@@ -50,7 +50,7 @@ public:
      * @return true when specified time span has elapsed, false otherwise
      */
     bool elapsed(unsigned long timeSpan = 0);
-    
+
     /**
      * @brief Query last update time
      * @return last update time
@@ -82,3 +82,43 @@ private:
     unsigned long m_lastUpdateTime;
     unsigned long m_defaultTimeSpan;
 };
+
+/**
+ * @brief Measures elapsed time for debug purposes.
+ *        Construction (or a call to start()) captures the current time.
+ *        stop() returns the number of milliseconds since the last start.
+ */
+class MeasureTime
+{
+public:
+    /**
+     * @brief Constructor. Starts measuring immediately.
+     */
+    MeasureTime()
+    {
+        _startTime = millis();
+    }
+
+    /**
+     * @brief (Re)starts the measurement by capturing the current time.
+     */
+    void start()
+    {
+        _startTime = millis();
+    }
+
+    /**
+     * @brief Returns the elapsed time in milliseconds since the last start()
+     *        call (or construction).
+     * @return Elapsed time in milliseconds.
+     */
+    unsigned long stop() const
+    {
+        return millis() - _startTime;
+    }
+
+private:
+    unsigned long _startTime;
+};
+
+
